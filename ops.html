@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Transcolink Ops Desk — Internal</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ops.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body class="ops-body">
+
+<!-- LOGIN GATE -->
+<div id="loginGate" class="login-gate">
+  <div class="login-box">
+    <div class="ops-seal login-seal">T</div>
+    <h1>Ops desk login</h1>
+    <p>Staff access only. Sign in with your Transcolink account.</p>
+    <form id="loginForm">
+      <label>Email</label>
+      <input type="email" id="loginEmail" required autocomplete="username">
+      <label>Password</label>
+      <input type="password" id="loginPassword" required autocomplete="current-password">
+      <button type="submit" class="btn-login">Sign in</button>
+      <p class="login-error" id="loginError"></p>
+    </form>
+    <a href="index.html" class="login-exit">← Back to public site</a>
+  </div>
+</div>
+
+<div id="opsApp" class="ops-hidden">
+<header class="ops-nav">
+  <div class="ops-nav-inner">
+    <div class="ops-brand">
+      <span class="ops-seal">T</span>
+      <div>
+        <div class="ops-brand-name">TRANSCOLINK</div>
+        <div class="ops-brand-sub">Internal Ops Desk</div>
+      </div>
+    </div>
+    <div class="ops-nav-right">
+      <span class="ops-badge">INTERNAL — NOT PUBLIC</span>
+      <span class="ops-user mono" id="opsUserEmail"></span>
+      <button class="ops-signout" id="signOutBtn">Sign out</button>
+      <a href="index.html" class="ops-exit">← Exit to public site</a>
+    </div>
+  </div>
+</header>
+
+<main class="ops-main">
+
+  <div class="ops-head">
+    <div>
+      <p class="ops-eyebrow">Support &amp; Transaction Analysis</p>
+      <h1>Ops desk</h1>
+      <p class="ops-sub">Transaction health, flagged issues, and rate control. Visible to team members only.</p>
+    </div>
+    <div class="ops-refresh mono">
+      <span class="ops-live-dot"></span> <span id="opsRefreshText">Live — updated just now</span>
+    </div>
+  </div>
+
+  <!-- KPI ROW -->
+  <div class="ops-kpi-row" id="opsKpiRow"></div>
+
+  <div class="ops-grid">
+    <!-- Flagged / support queue -->
+    <section class="ops-card ops-queue-card">
+      <div class="ops-card-head">
+        <h2>Support queue</h2>
+        <span class="ops-count-pill" id="queueCount">0 open</span>
+      </div>
+      <div class="ops-queue-filters" id="queueFilters">
+        <button class="qf active" data-filter="all">All</button>
+        <button class="qf" data-filter="flagged">Flagged</button>
+        <button class="qf" data-filter="delayed">Delayed</button>
+        <button class="qf" data-filter="open">Open ticket</button>
+      </div>
+      <div class="ops-table-wrap">
+        <table class="ops-table">
+          <thead>
+            <tr><th>Ref</th><th>Corridor</th><th>Amount</th><th>Customer</th><th>Status</th><th>Issue</th><th>Age</th></tr>
+          </thead>
+          <tbody id="queueBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Rate control -->
+    <section class="ops-card ops-rates-card">
+      <div class="ops-card-head">
+        <h2>Rate control</h2>
+      </div>
+      <p class="ops-card-note">Overrides here publish live to the public rates page.</p>
+      <div id="rateControlList" class="rate-control-list"></div>
+    </section>
+
+    <!-- Transaction volume analysis -->
+    <section class="ops-card ops-volume-card">
+      <div class="ops-card-head">
+        <h2>Transaction volume</h2>
+        <div class="ops-tabs" id="opsRangeTabs">
+          <button class="ot active" data-range="daily">Daily</button>
+          <button class="ot" data-range="monthly">Monthly</button>
+          <button class="ot" data-range="yearly">Yearly</button>
+        </div>
+      </div>
+      <svg id="opsVolumeChart" viewBox="0 0 800 220" class="ops-chart" preserveAspectRatio="none"></svg>
+    </section>
+
+    <!-- Corridor breakdown -->
+    <section class="ops-card ops-corridor-card">
+      <div class="ops-card-head"><h2>Volume by corridor</h2></div>
+      <div id="opsCorridorBars" class="ops-corridor-bars"></div>
+    </section>
+
+    <!-- Issue breakdown -->
+    <section class="ops-card ops-issues-card">
+      <div class="ops-card-head"><h2>Issue types (30d)</h2></div>
+      <div id="issueBreakdown" class="issue-breakdown"></div>
+    </section>
+
+    <!-- Log a transaction -->
+    <section class="ops-card ops-log-card">
+      <div class="ops-card-head"><h2>Log a transaction</h2></div>
+      <p class="ops-card-note">Record a transaction your team has processed. This saves to the real database.</p>
+      <form id="logTxForm" class="log-tx-form">
+        <div class="ltf-row">
+          <div class="ltf-field">
+            <label>From</label>
+            <select id="ltfBase">
+              <option value="XAF">XAF</option>
+              <option value="GHS">GHS</option>
+              <option value="NGN">NGN</option>
+            </select>
+          </div>
+          <div class="ltf-field">
+            <label>To</label>
+            <select id="ltfQuote">
+              <option value="NGN">NGN</option>
+              <option value="GHS">GHS</option>
+              <option value="XAF">XAF</option>
+            </select>
+          </div>
+          <div class="ltf-field">
+            <label>Amount sent</label>
+            <input type="number" id="ltfAmount" min="0" step="any" required>
+          </div>
+        </div>
+        <div class="ltf-row">
+          <div class="ltf-field">
+            <label>Customer name</label>
+            <input type="text" id="ltfCustomer" placeholder="Optional">
+          </div>
+          <div class="ltf-field">
+            <label>Status</label>
+            <select id="ltfStatus">
+              <option value="completed">Completed</option>
+              <option value="pending">Pending</option>
+              <option value="flagged">Flagged</option>
+            </select>
+          </div>
+          <div class="ltf-field">
+            <label>Issue (if any)</label>
+            <select id="ltfIssue">
+              <option value="">None</option>
+              <option>Delayed settlement</option>
+              <option>Recipient details mismatch</option>
+              <option>Rate dispute</option>
+              <option>Duplicate charge query</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="rc-save log-tx-submit">Log transaction</button>
+      </form>
+    </section>
+  </div>
+
+</main>
+</div><!-- /opsApp -->
+
+<div class="toast" id="opsToast"></div>
+
+<script src="supabase-config.js"></script>
+<script src="ops.js"></script>
+</body>
+</html>

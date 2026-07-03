@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Transcolink Enterprise — The XAF · GH₵ · ₦ Exchange Desk</title>
+<meta name="description" content="Transcolink Enterprise: live exchange rates and market updates across the CFA franc, Ghanaian cedi, and Nigerian naira.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#top" class="brand">
+      <span class="seal" aria-hidden="true">
+        <svg viewBox="0 0 100 100" class="seal-svg">
+          <circle cx="50" cy="50" r="46" class="seal-ring"/>
+          <circle cx="50" cy="50" r="38" class="seal-ring-inner"/>
+          <text x="50" y="57" text-anchor="middle" class="seal-letter">T</text>
+        </svg>
+      </span>
+      <span class="brand-name">TRANSCOLINK<em>ENTERPRISE</em></span>
+    </a>
+    <nav class="nav-links">
+      <a href="#rates">Rates</a>
+      <a href="#feed">Live Feed</a>
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+    </nav>
+    <a href="ops.html" class="nav-ops">Team login →</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="hero-topline mono">
+    <span class="pulse-dot"></span> MARKET OPEN — RATES UPDATING LIVE
+  </div>
+  <div class="hero-inner">
+    <h1 class="hero-title">
+      <span class="hero-line">The desk for</span>
+      <span class="hero-line hero-line-accent">XAF <em>·</em> GH₵ <em>·</em> ₦</span>
+    </h1>
+    <p class="hero-sub">Transcolink Enterprise publishes live exchange rates and market updates across the CFA franc, the Ghanaian cedi, and the Nigerian naira — one desk, three currencies, no guesswork.</p>
+    <div class="hero-actions">
+      <a href="#rates" class="btn btn-primary">View today's rates</a>
+      <a href="#feed" class="btn btn-outline">Read the live feed</a>
+    </div>
+  </div>
+  <div class="hero-strip mono" id="heroStrip"><!-- injected --></div>
+</section>
+
+<!-- ============ RATES (signature ledger) ============ -->
+<section class="rates" id="rates">
+  <div class="section-head">
+    <p class="eyebrow">01 — Exchange Desk</p>
+    <h2>Today's rates</h2>
+    <p class="section-sub">Set automatically from market reference, with manual desk adjustments where noted.</p>
+  </div>
+
+  <div class="ledger" id="ledger"><!-- injected --></div>
+
+  <div class="ledger-footnote mono">
+    <span><span class="dot dot-auto"></span> Auto — following market reference</span>
+    <span><span class="dot dot-manual"></span> Manual — set by the Transcolink desk</span>
+  </div>
+</section>
+
+<!-- ============ LIVE FEED ============ -->
+<section class="feed" id="feed">
+  <div class="section-head light">
+    <p class="eyebrow">02 — Wire</p>
+    <h2>Live updates</h2>
+    <p class="section-sub">Rate moves, service notices, and desk announcements — as they happen.</p>
+  </div>
+  <div class="feed-list" id="feedList"><!-- injected --></div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section class="services" id="services">
+  <div class="section-head">
+    <p class="eyebrow">03 — What we do</p>
+    <h2>Services</h2>
+  </div>
+  <div class="services-grid">
+    <article class="service-card">
+      <span class="service-mark">FX</span>
+      <h3>Exchange rate publishing</h3>
+      <p>Live, continuously refreshed rates across XAF, GH₵, and NGN — sourced from market reference and adjusted by our desk when conditions call for it.</p>
+    </article>
+    <article class="service-card">
+      <span class="service-mark">MKT</span>
+      <h3>Market updates</h3>
+      <p>Plain-language notes on what's moving each currency pair and why, published as they happen — not buried in a monthly report.</p>
+    </article>
+    <article class="service-card">
+      <span class="service-mark">CS</span>
+      <h3>Customer support</h3>
+      <p>A desk that answers. Reach us with questions on rates, past transactions, or how a corridor works, and get a straight answer from a person.</p>
+    </article>
+    <article class="service-card">
+      <span class="service-mark">CORP</span>
+      <h3>Enterprise rate feeds</h3>
+      <p>Businesses moving volume across these three currencies can request a direct rate feed and dedicated desk contact.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ============ ABOUT / TRUST ============ -->
+<section class="about" id="about">
+  <div class="about-inner">
+    <div class="about-copy">
+      <p class="eyebrow">04 — The desk</p>
+      <h2>Built for one corridor, done properly.</h2>
+      <p>Transcolink Enterprise exists for a specific reason: the CFA franc, the Ghanaian cedi, and the Nigerian naira move against each other constantly, and the people and businesses trading across that corridor deserve a rate they can actually see — not one buried behind an app wall or a phone call.</p>
+      <p>We publish. We don't obscure.</p>
+    </div>
+    <div class="about-stats">
+      <div class="about-stat">
+        <span class="about-num mono" data-count="3">0</span>
+        <span class="about-label">currencies tracked</span>
+      </div>
+      <div class="about-stat">
+        <span class="about-num mono" data-count="24">0</span>
+        <span class="about-label">hour rate coverage</span>
+      </div>
+      <div class="about-stat">
+        <span class="about-num mono" data-count="6">0</span>
+        <span class="about-label">corridor pairs published</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="seal seal-sm" aria-hidden="true">
+        <svg viewBox="0 0 100 100" class="seal-svg">
+          <circle cx="50" cy="50" r="46" class="seal-ring"/>
+          <circle cx="50" cy="50" r="38" class="seal-ring-inner"/>
+          <text x="50" y="57" text-anchor="middle" class="seal-letter">T</text>
+        </svg>
+      </span>
+      <span class="brand-name">TRANSCOLINK<em>ENTERPRISE</em></span>
+    </div>
+    <div class="footer-links mono">
+      <a href="#rates">Rates</a>
+      <a href="#feed">Live Feed</a>
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="ops.html">Team login</a>
+    </div>
+    <p class="footer-note">Rates shown are for information purposes and refresh automatically. Contact the desk to confirm a rate before relying on it for a transaction.</p>
+    <p class="footer-copy mono">© 2026 TRANSCOLINK ENTERPRISE</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script src="supabase-config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
